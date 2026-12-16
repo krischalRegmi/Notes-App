@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Document</title>
+</head>
+<body>
+    <div class="main w-full min-h-screen bg-zinc-900">
+        <h1 class="text-white text-4xl p-10">Notes</h1>
+
+        <div class="form p-10 text-white">
+            <form action="/create" method="post">
+                <input class="block w-full rounded-md outline-none  px-5 py-2 bg-zinc-800" type="text" placeholder="Title" name="title">
+                <textarea class="block w-full rounded-md outline-none  mt-2 px-5 py-2 bg-zinc-800 resize-none" placeholder="" name="desc"></textarea>
+                <input class="mt-2 bg-blue-600 px-5 py-2 rounded-md cursor-pointer" type="submit" value="Create a Note">
+            </form>
+        </div>
+        <div class="tasks flex gap-3 flex-wrap p-10">
+            <% if(files.length>0){ %>
+            <% files.forEach((item)=>{ %>
+                <div class="task w-fit px-5 py-2 bg-zinc-800 rounded-md">
+                <a class="text-white text-3xl tracking-tighter cursor-pointer hover:text-4xl transition-all duration-300" href="/folder/<%= item %>"><%= item %></a>
+                <div class="flex gap-3 mt-3 justify-between">
+                    <a class="text-zinc-600 hover:underline underline-offset-4 decoration-transparent hover:decoration-current hover:text-zinc-400 transition-all duration-300" href="/edit/<%= item %>">edit</a>
+                    <a class="text-zinc-600 hover:underline underline-offset-4 decoration-transparent hover:decoration-current hover:text-red-200 transition-all duration-300" href="/delete/<%= item %>">delete</a>
+                </div>
+                
+            </div>
+            <% }) %>
+            <% } else { %>
+                <div class="text-zinc-600">No Tasks Added</div>
+            <% } %>
+            
+        </div>
+    </div>
+
+
+    <script src="/javascripts/script.js"></script>
+</body>
+</html>
